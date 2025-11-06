@@ -1,0 +1,814 @@
+:root {
+  /* Color system */
+  --primary-color: #08131b;      /* deep navy for header */
+  --accent-color: #e85a5a;       /* light red accent */
+  --accent-2: #ff9b9b;           /* softer red tone */
+  --bg-grad-start: #fff6f6;      /* warm off-white tinted by red */
+  --bg-grad-end: #fff0f0;        /* subtle warm tint */
+  --card-bg: #ffffff;
+  --text-light: #ffffff;
+  --text-dark: #111827;
+  --muted: #6b7280;
+  --hover-color: rgba(232,74,95,0.08);
+  --transition-speed: 0.28s;
+  --navbar-height: 56px;
+  --card-title-font: 'Playfair Display', serif;
+  --card-body-font: 'Montserrat', 'Jost', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: "Jost", sans-serif;
+  padding-top: 56px; /* space for fixed navbar */
+  background: linear-gradient(180deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+  color: var(--text-dark);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x: hidden;
+  transition: background var(--transition-speed) ease;
+}
+
+/* Improve overall typography */
+p { line-height: 1.65; font-size: 1rem; color: rgba(17,24,39,0.85); }
+h1, h2, h3, h4, h5 { font-family: var(--card-title-font); color: #08131b; }
+
+/* Brand suffix style (Fashion) */
+.brand-suffix { font-weight: 800; color: var(--accent-color); }
+
+/* Lead paragraph and small UI accents */
+.lead { color: rgba(8,19,27,0.9); font-size: 1.05rem; }
+.card .card-text { color: rgba(8,19,27,0.72); }
+.contact-title { font-size: 1.6rem; margin-bottom: 0.4rem; }
+
+/* Small site-wide accent touches */
+a { transition: color var(--transition-speed) ease, transform var(--transition-speed) ease; }
+a:hover { color: var(--accent-color); transform: translateY(-1px); }
+
+/* Buttons accent */
+.btn-outline-dark { border-color: rgba(17,24,39,0.12); color: var(--text-dark); }
+.btn-outline-dark:hover, .btn-outline-dark:focus { background: linear-gradient(90deg,var(--accent-color),var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 12px 30px rgba(232,74,95,0.14); }
+
+/* Card typography: apply unique fonts */
+.card .card-title { font-family: var(--card-title-font); color: var(--text-dark); }
+.card .card-text, .card .card-body, .simple-card .card-text { font-family: var(--card-body-font); color: var(--muted); }
+
+/* subtle global hover for cards */
+.card { transition: transform 300ms cubic-bezier(.2,.9,.2,1), box-shadow 300ms ease, border-color 300ms ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(13, 31, 63, 0.12); }
+
+/* gentle image float animation for hero/feature/product images */
+@keyframes floatSlow { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0);} }
+.slide-inner img, .feature-card .feature-img, .product-img-wrap img { will-change: transform; }
+.slide-inner img { animation: floatSlow 18s ease-in-out infinite; }
+
+/* subtle section reveal for main blocks */
+@keyframes sectionFadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+.container, .arriving-section, .feature-row, .product-row { animation: sectionFadeIn 520ms ease both; }
+
+/* Navigation color + accent */
+.navbar { background-color: var(--primary-color) !important; border-bottom: 4px solid rgba(232,74,95,0.06); }
+.navbar-brand { color: #fff !important; letter-spacing: .4px; }
+.nav-link { color: rgba(255,255,255,0.92) !important; }
+.nav-link:hover { color: var(--accent-color) !important; }
+
+/* Improve footer contrast and full-width footer styles */
+footer, .site-footer { background: linear-gradient(180deg,var(--primary-color), #071022); color: #fff; }
+.site-footer { width: 100%; }
+.site-footer .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.site-footer .footer-title { font-family: var(--card-title-font); font-size: 0.95rem; color: #fff; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.6px; }
+.site-footer .footer-links a { color: rgba(255,255,255,0.92); text-decoration: none; display: block; padding: 4px 0; transition: color 180ms ease, transform 180ms ease; }
+.site-footer .footer-links a:hover { color: var(--accent-color); transform: translateX(6px); }
+.site-footer p.text-muted, .site-footer .text-muted { color: rgba(255,255,255,0.75) !important; }
+.site-footer .navbar-brand { font-weight: 700; font-size: 1.25rem; }
+
+/* Responsive footer tweaks */
+@media (max-width: 767px) {
+  .site-footer .footer-inner .row { text-align: left; }
+  .site-footer .text-md-end { text-align: left !important; }
+}
+
+@media (min-width: 768px) {
+  .site-footer .footer-inner { padding: 0 2rem; }
+}
+
+/* small utility: accent underline for headings */
+.mb-3.text-center h3, h3 { position: relative; }
+h3::after { content: ''; width: 48px; height: 3px; background: linear-gradient(90deg,var(--accent-color),var(--accent-2)); display:block; margin: 8px auto 0; border-radius: 3px; }
+/* Navbar Styles */
+.navbar {
+  background-color: var(--primary-color) !important;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  z-index: 1050; /* ensure navbar stays on top */
+}
+
+.navbar-brand {
+    color: var(--text-light) !important;
+    font-weight: 600;
+    font-size: 1.3rem;
+    padding: 0 1rem;
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: color var(--transition-speed);
+}
+
+.nav-link:hover {
+    color: var(--hover-color) !important;
+}
+
+.nav-link.active {
+  position: relative;
+  color: var(--text-light) !important;
+}
+.nav-link.active::after {
+  /* small downward arrow centered under the active nav link */
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -8px; /* sits below the navbar padding */
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid var(--accent-color);
+  width: 0;
+  height: 0;
+}
+
+/* Make collapse panel friendly on mobile and ensure it's above other content */
+.navbar-collapse {
+  z-index: 1060;
+  background: var(--primary-color);
+  padding: 0.75rem 1rem;
+}
+.navbar-toggler { z-index: 1100; border-color: rgba(255,255,255,0.12); }
+
+/* Tweak link sizes for touch targets */
+.navbar .nav-link { padding: 0.6rem 0.9rem !important; }
+
+/* subtle active arrow animation */
+.nav-link.active::after { transition: bottom 180ms ease, border-top-color 180ms ease; }
+
+/* Make headings and cards use accent consistently */
+.card .card-title { color: #08131b; }
+
+
+/* Auth button styles */
+.auth-btn {
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+}
+.auth-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.btn-outline-light.auth-btn:hover {
+  background-color: rgba(255,255,255,0.06);
+}
+.btn-light.auth-btn:hover {
+  background-color: #f1f1f1;
+}
+
+/* Auth form visuals */
+.auth-card {
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  position: relative;
+}
+
+.auth-card::before {
+  /* decorative gradient accent */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(99,102,241,0.15) 0%, rgba(16,185,129,0.12) 40%, rgba(234,88,12,0.12) 100%);
+  mix-blend-mode: screen;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-card-body {
+  position: relative;
+  z-index: 2; /* above decorative gradient */
+  color: #fff; /* ensure form text contrasts */
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+}
+
+.auth-card .card-title {
+  color: #fff;
+}
+
+.auth-card .form-label {
+  color: rgba(255,255,255,0.9);
+}
+
+.auth-card .form-control {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  transition: box-shadow var(--transition-speed), transform var(--transition-speed), border-color var(--transition-speed);
+}
+
+.auth-card .form-control::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.auth-card .form-control:focus {
+  outline: none;
+  border-color: rgba(99,102,241,0.9);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.12);
+  transform: translateY(-2px);
+}
+
+.auth-card .btn-dark {
+  background: linear-gradient(90deg, #111827, #374151);
+  border: 0;
+  color: #fff;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.auth-card .btn-dark:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* entry animations */
+@keyframes authFadeInUp {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.auth-card {
+  animation: authFadeInUp 550ms cubic-bezier(.16,1,.3,1) both;
+}
+
+.auth-card .form-control,
+.auth-card .btn {
+  animation: authFadeInUp 650ms cubic-bezier(.16,1,.3,1) both;
+}
+
+/* smaller screens: soften overlay and text */
+@media (max-width: 576px) {
+  .auth-card::before { background: linear-gradient(120deg, rgba(99,102,241,0.08) 0%, rgba(16,185,129,0.06) 40%, rgba(234,88,12,0.06) 100%); }
+  .auth-card .card-body { padding: 1.25rem; }
+}
+
+/* Carousel Styles */
+.carousel {
+  margin: 0; /* flush with page edges, directly under navbar */
+  width: 100%;
+  border-radius: 0; /* full-bleed */
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.carousel-item {
+  /* Hero height: reduced to prevent vertical scrolling while filling viewport under navbar */
+  height: calc(60vh);
+  min-height: 300px; /* floor for small screens */
+  max-height: 720px; /* ceiling for very large displays */
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* crop expanded image inside the slide */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.32) 100%);
+  z-index: 2; /* overlay above image, below caption */
+  pointer-events: none;
+}
+
+.slide-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fill the slide area without creating extra scroll */
+  object-position: center;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.carousel-inner::before {
+  display: none; /* disabled global overlay in favor of per-slide overlay (.slide-inner::before) */
+}
+
+.responsive-text {
+    font-size: 1.1rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    bottom: 1.5rem;
+    width: min(760px, 86%);
+    left: 7%;
+    right: 7%;
+    z-index: 4; /* above per-slide overlay */
+}
+
+.carousel-caption h5 {
+    color: var(--text-light);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.carousel-caption .responsive-text {
+    color: var(--text-light);
+    margin-bottom: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Carousel Controls */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 8%;
+  opacity: 0.95;
+  z-index: 6; /* ensure controls sit above overlays */
+}
+
+/* Make images appear slightly wider on medium and large screens (no horizontal scroll because parent has overflow:hidden) */
+@media (min-width: 768px) {
+  .carousel {
+    overflow: hidden; /* ensure expanded images are cropped inside carousel */
+  }
+  .slide-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 1000px) {
+  .carousel {
+    overflow: hidden; /* ensure expanded images are cropped inside carousel */
+  }
+  .slide-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.carousel-indicators {
+    bottom: 1rem;
+}
+
+.carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar .fa-brands {
+    color: #fff !important; /* always white */
+    font-size: 1.1rem;
+    transition: color 0.3s, font-size 0.3s;
+}
+
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-brand,
+.navbar-scrolled .fa-brands {
+    color: #fff !important;   /* white when scrolled */
+    font-size: 1.3rem;        /* larger when scrolled */
+}
+
+.gallery-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-img-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.img-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;           /* Remove overlay gap from bottom */
+  height: 30%;         /* Only bottom part */
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.4s, transform 0.4s;
+  box-shadow: 0 8px 24px 0 rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+  padding-bottom: 1rem;
+  padding-top: 0.5rem;
+}
+
+.gallery-img-wrapper:hover .img-overlay,
+.gallery-img-wrapper:focus-within .img-overlay {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.overlay-text {
+  text-align: center;
+  width: 100%;
+}
+
+.overlay-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.1rem;
+  display: block;
+  opacity: 0.85;
+}
+
+.overlay-subtitle {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #fff; /* Make Nature Beauty white */
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  display: block;
+  letter-spacing: 1px;
+}
+
+/* Remove or comment out these lines to restore Bootstrap's gutter */
+/* .row {
+  --bs-gutter-x: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+[class^="col-"], [class*=" col-"] {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+} */
+.Responsive{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.gallery-row {
+  --bs-gutter-x: 0 !important;
+  --bs-gutter-y: 0 !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+.gallery-row > [class^="col-"], 
+.gallery-row > [class*=" col-"] {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+#testimonialCarousel .carousel-item > div {
+  min-height: 30vh;  /* 30% of screen height */
+  max-height: 60vh;  /* won’t grow too tall */
+}
+
+/* Feature cards (three equal tiles) */
+.feature-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Arriving soon cards styling */
+.arriving-section .arr-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 320ms ease, box-shadow 320ms ease;
+  display: flex;
+  flex-direction: column;
+}
+.arriving-section .arr-img-wrap { height: 220px; overflow: hidden; }
+.arriving-section .arr-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arriving-section .card-body { flex: 1 1 auto; }
+.arriving-section .card-title { font-weight: 700; font-size: 1.1rem; }
+.arriving-section .card-text { color: rgba(0,0,0,0.75); }
+.arriving-section .arr-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0,0,0,0.18); }
+
+@media (max-width: 767px) {
+  .arriving-section .arr-img-wrap { height: 180px; }
+}
+
+/* Product (shoes) cards: unified row, responsive and animated */
+.product-row { display: flex; flex-wrap: wrap; }
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 300ms cubic-bezier(.2,.9,.2,1), box-shadow 300ms ease, filter 300ms ease;
+  will-change: transform;
+  background: #fff;
+  border: none;
+}
+.product-card .product-img-wrap { height: 220px; overflow: hidden; background:#f7f7f7; }
+.product-card .product-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; transform-origin:center; transition:transform 450ms ease; }
+.product-card .card-body { padding: 1rem; }
+.product-card .card-title { font-weight:700; margin-bottom:0.25rem; }
+.product-card .card-text { color: #555; }
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 28px 60px rgba(0,0,0,0.16); }
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+/* subtle entrance animation */
+@keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+.product-card { animation: fadeUp 420ms ease both; }
+
+@media (max-width: 991px) {
+  .product-card .product-img-wrap { height: 200px; }
+}
+@media (max-width: 575px) {
+  .product-card .product-img-wrap { height: 160px; }
+}
+.feature-card {
+  position: relative;
+  height: 320px; /* short card height */
+  overflow: hidden;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.feature-card .feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms ease;
+}
+.feature-card .feature-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 75%);
+  opacity: 1;
+}
+/* subtle hover and entrance animation for all simple cards */
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+.feature-card:hover .feature-img {
+  transform: scale(1.06);
+}
+
+/* Enlarge only the last three feature cards (if there are more) */
+.feature-row > *:nth-last-child(-n+3) .feature-card {
+  height: 420px;
+}
+
+/* Bring in a subtle entrance animation for the large cards */
+@keyframes featureLiftIn {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.feature-row > *:nth-last-child(-n+3) .feature-card {
+  animation: featureLiftIn 640ms cubic-bezier(.16,1,.3,1) both;
+}
+
+/* Stronger hover for large cards: deeper lift and brighter overlay */
+.feature-row > *:nth-last-child(-n+3) .feature-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.28);
+}
+.feature-row > *:nth-last-child(-n+3) .feature-card:hover .feature-overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 80%);
+}
+
+/* Text style adjustments for feature overlays */
+.feature-overlay h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+  color: #fff;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.feature-overlay p {
+  font-size: 0.98rem;
+  color: rgba(255,255,255,0.92);
+}
+.feature-overlay small {
+  display: block;
+  margin-top: 0.45rem;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Responsive tweaks: make cards shorter on small screens */
+@media (max-width: 767px) {
+  .feature-card { height: 180px; }
+}
+
+/* Center carousel caption horizontally and vertically offset */
+.carousel-caption {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+}
+
+/* Simple cards (replacement for the small three cards) */
+.simple-cards {
+  gap: 1.25rem;
+}
+.simple-card {
+  width: 18rem;
+  min-height: 14.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 320ms ease, box-shadow 320ms ease;
+  display: flex;
+  align-items: stretch;
+}
+.simple-card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.simple-card .card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.simple-card .card-text {
+  color: rgba(255,255,255,0.92);
+}
+.card-link { text-decoration: none; }
+.card-link:focus, .card-link:hover { text-decoration: none; }
+.card-link:focus .simple-card, .card-link:hover .simple-card {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+@media (max-width: 767px) {
+  .simple-card { width: 100%; min-height: 12rem; }
+}
+
+/* --- Red accent and animation enhancements added site-wide --- */
+:root {
+  /* stronger red variations for subtle depth */
+  --accent-strong: #d93b3b; /* deeper red */
+  --accent-glow: rgba(217,59,59,0.12);
+  --accent-gradient: linear-gradient(90deg,var(--accent-strong), #ff6b6b);
+}
+
+/* Make the brand suffix more lively with an animated underline */
+.brand-suffix {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  transition: transform 240ms ease, color 240ms ease;
+}
+.brand-suffix::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 4px;
+  border-radius: 6px;
+  background: var(--accent-gradient);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.brand-suffix:hover::after { transform: scaleX(1); }
+
+/* Navigation subtle underline on hover (animated) */
+.nav-link { position: relative; }
+.nav-link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -6px;
+  height: 3px;
+  width: 0;
+  background: var(--accent-strong);
+  border-radius: 3px;
+  transition: width 260ms cubic-bezier(.2,.9,.2,1), opacity 200ms ease;
+  opacity: 0;
+}
+.nav-link:hover::before { width: 60%; opacity: 1; }
+
+/* Accentify the active arrow color and add a gentle bounce */
+.nav-link.active::after { border-top-color: var(--accent-strong); animation: navBounce 560ms ease; }
+@keyframes navBounce { 0% { bottom: -2px; } 50% { bottom: -12px; } 100% { bottom: -8px; } }
+
+/* Buttons: create a consistent red primary and a subtle shimmer for CTA */
+.btn-primary, .btn-accent {
+  background: var(--accent-gradient);
+  border: 0;
+  color: #fff;
+  box-shadow: 0 8px 30px var(--accent-glow);
+  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+.btn-primary:hover, .btn-accent:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.03);
+  box-shadow: 0 18px 48px rgba(217,59,59,0.18);
+}
+
+/* subtle pulsing CTA for primary action (use by adding btn-accent to buttons) */
+@keyframes pulseAccent { 0% { box-shadow: 0 6px 18px rgba(217,59,59,0.08); } 50% { box-shadow: 0 18px 46px rgba(217,59,59,0.12); } 100% { box-shadow: 0 6px 18px rgba(217,59,59,0.08); } }
+.btn-accent.pulse { animation: pulseAccent 2.8s ease-in-out infinite; }
+
+/* Card decorative top stripe that animates on hover */
+.arriving-section .arr-card { position: relative; overflow: hidden; }
+.arriving-section .arr-card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(217,59,59,0.95), rgba(255,107,107,0.9));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(.2,.9,.2,1);
+}
+.arriving-section .arr-card:hover::before { transform: scaleX(1); }
+
+/* Image dynamic hover: gentle scale + rotate for depth */
+.arriving-section .arr-img-wrap img,
+.product-card .product-img-wrap img,
+.feature-card .feature-img,
+.gallery-img-wrapper img {
+  transition: transform 520ms cubic-bezier(.2,.9,.2,1), filter 420ms ease;
+}
+.arriving-section .arr-img-wrap img:hover,
+.product-card .product-img-wrap img:hover,
+.feature-card .feature-img:hover,
+.gallery-img-wrapper img:hover {
+  transform: scale(1.06) rotate(-0.6deg);
+  filter: saturate(1.06) contrast(1.02);
+}
+
+/* Card title accent color on hover for quick emphasis */
+.card .card-title { transition: color 260ms ease, transform 260ms ease; }
+.card:hover .card-title { color: var(--accent-strong); transform: translateY(-3px); }
+
+/* Carousel caption glow and subtle entrance */
+.carousel-caption { box-shadow: 0 12px 30px rgba(217,59,59,0.08); border: 1px solid rgba(255,255,255,0.06); }
+.carousel-caption::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 8px; mix-blend-mode: overlay; }
+.carousel-caption h5 { text-shadow: 0 6px 20px rgba(217,59,59,0.08); }
+
+/* Small animated underline for headings using accent */
+h3::after { background: var(--accent-gradient); box-shadow: 0 8px 28px rgba(217,59,59,0.06); }
+
+/* subtle floating shimmer across hero images */
+@keyframes shimmerFloat { 0% { filter: brightness(1); } 50% { filter: brightness(1.03) saturate(1.02); } 100% { filter: brightness(1); } }
+.slide-inner img { animation: floatSlow 18s ease-in-out infinite, shimmerFloat 10s ease-in-out infinite; }
+
+/* Footer CTA emphasis */
+.site-footer .footer-links a:hover { color: #fff !important; transform: translateX(0); }
+.site-footer .text-muted { color: rgba(255,255,255,0.9) !important; }
+.site-footer { background: linear-gradient(180deg, #071022, #2a0a0a); }
+
+/* Accessibility: ensure contrast on small text when accent used */
+small, .small { color: rgba(17,24,39,0.72); }
+
+/* Micro interactions for forms and inputs */
+input:focus, textarea:focus, .form-control:focus { box-shadow: 0 8px 28px rgba(217,59,59,0.08); border-color: var(--accent-strong); }
+
+/* Mobile performance: reduce heavy animations on small screens */
+@media (max-width: 575px) {
+  .slide-inner img { animation-duration: 26s, 14s; }
+  .arriving-section .arr-img-wrap img, .feature-card .feature-img { transition-duration: 300ms; }
+  .brand-suffix::after { display: none; }
+}
+
+/* End of style enhancements */
+

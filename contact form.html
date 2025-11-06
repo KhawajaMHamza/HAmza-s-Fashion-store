@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Hamza's Fashion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Update Firebase SDKs to latest version -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact-style.css">
+</head>
+<body>
+    <!-- Navbar start -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top w-100" id="mainNavbar">
+      <div class="container-fluid">
+        <a class="navbar-brand text-white" href="#">Hamza's <span class="brand-suffix">Fashion</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="women.html">Clothes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shoes.html">Shoes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="watches.html">Watches</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="contact form.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  <!-- Navbar end -->
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <h1 class="contact-title">Get in Touch</h1>
+            <p class="contact-subtitle">We’d love to help you make your next event unforgettable!</p>
+
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="number" id="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" placeholder="Write your message..." required></textarea>
+                </div>
+
+                <button type="button" onclick="submitForm()" class="submit-btn">Submit Form</button>
+            </form>
+            <div class="contact-info">
+                <p><strong>📞 Phone:</strong> +92 3332847361</p>
+                <p><strong>📧 Email:</strong> hamzatraders2007@gmail.com</p>
+                <p><strong>📍 Address:</strong> Karachi, Pakistan</p>
+            </div>
+
+        </div>
+    </section>
+
+  <!-- Footer -->
+    <footer class="site-footer py-5 mt-5">
+        <div class="container-fluid px-0">
+            <div class="footer-inner container">
+                <div class="row gy-3 align-items-start">
+                    <div class="col-12 col-md-4">
+                                <a class="navbar-brand text-white mb-2 d-inline-block" href="index.html">Hamza's <span class="brand-suffix">Fashion</span></a>
+                        <p class="text-muted small">To purchase any item, please visit our WhatsApp, Instagram and Facebook pages. Follow us for the latest arrivals and exclusive deals.</p>
+                    </div>
+
+                    <div class="col-6 col-md-2">
+                        <h6 class="footer-title">Quick Links</h6>
+                        <ul class="list-unstyled footer-links mb-0">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="women.html">Clothes</a></li>
+                            <li><a href="shoes.html">Shoes</a></li>
+                            <li><a href="watches.html">Watches</a></li>
+                            <li><a href="contact form.html">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <h6 class="footer-title">Contact</h6>
+                        <p class="small text-muted mb-1">WhatsApp: <a href="https://wa.me/923332847361" target="_blank" rel="noopener noreferrer" class="text-muted">+923332847361</a></p>
+                        <p class="small text-muted">Instagram: <a href="#" class="text-muted">@hamzasfashion</a></p>
+                    </div>
+
+                    <div class="col-12 col-md-3 text-md-end">
+                        <p class="mb-2">&copy; 2023 Hamza's <span class="brand-suffix">Fashion</span>. All rights reserved.</p>
+                        <p class="small text-muted mb-0">Designed with care • Fast shipping available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="site.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
